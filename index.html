@@ -3,838 +3,1794 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyBookspace - Gestionnaire de Bibliothèque</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Hôtel Premium - Réservation de Luxe</title>
     <style>
-        /* Variables CSS pour les couleurs */
-        :root {
-            --primary: #4361ee;
-            --secondary: #3a0ca3;
-            --success: #4cc9f0;
-            --light: #f8f9fa;
-            --dark: #212529;
-            --gray: #6c757d;
-            --danger: #e63946;
-            --warning: #fca311;
-        }
-        
-        /* Styles généraux pour le corps et les éléments de base */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background-color: #f5f7fb;
-            color: var(--dark);
-            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
         }
-        
-        .container {
-            display: flex;
-            min-height: 100vh;
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
-        
-        /* Styles de la Sidebar (Barre latérale de navigation) */
-        .sidebar {
-            width: 280px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 20px;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-            position: relative; /* Pour positionner le profil utilisateur */
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-        
-        .logo i {
-            font-size: 24px;
-            margin-right: 10px;
-        }
-        
-        .logo h1 {
-            font-size: 22px;
-            font-weight: 700;
-        }
-        
-        .nav-links {
-            list-style: none;
-            margin-top: 30px;
-        }
-        
-        .nav-links li {
-            margin-bottom: 15px;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            padding: 12px 15px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-        
-        .nav-links a:hover, .nav-links a.active {
-            background-color: rgba(255, 255, 255, 0.15);
-        }
-        
-        /* Style spécifique pour le bouton de déconnexion */
-        .nav-links a.logout-btn {
-            background-color: var(--danger); /* Couleur rouge pour la déconnexion */
-            margin-top: 30px; /* Espace au-dessus */
-        }
-        .nav-links a.logout-btn:hover {
-            background-color: rgba(230, 57, 70, 0.8); /* Opacité pour le survol */
-        }
-        
-        .nav-links i {
-            margin-right: 10px;
-            font-size: 18px;
-        }
-        
-        .user-profile {
-            position: absolute;
-            bottom: 30px;
-            display: flex;
-            align-items: center;
-            width: calc(100% - 40px); /* Prend la largeur de la sidebar moins le padding */
-        }
-        
-        .user-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background-color: var(--success);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            font-weight: bold;
-            color: white;
-            font-size: 18px;
-        }
-        
-        .user-info h3 {
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-        
-        .user-info p {
-            font-size: 12px;
-            opacity: 0.8;
-        }
-        
-        /* Contenu principal de l'application */
-        .main-content {
-            flex: 1;
-            padding: 30px;
-            overflow-y: auto;
-        }
-        
-        .header {
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            padding: 0 2rem;
         }
-        
-        .header h2 {
-            font-size: 28px;
-            color: var(--secondary);
-        }
-        
-        .search-bar {
+
+        .logo {
             display: flex;
             align-items: center;
-            background-color: white;
-            border-radius: 30px;
-            padding: 8px 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            width: 300px;
+            gap: 0.5rem;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
         }
-        
-        .search-bar input {
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .btn-connexion {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s;
             border: none;
+            cursor: pointer;
+        }
+
+        .btn-connexion:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600') center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 1000px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
             outline: none;
-            padding: 8px;
-            width: 100%;
-            font-size: 14px;
+            border-color: #2a5298;
         }
-        
-        .search-bar i {
-            color: var(--gray);
+
+        .btn-rechercher {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            grid-column: span 1;
         }
-        
-        /* Styles des tableaux */
-        .table-container {
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+
+        .btn-rechercher:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        /* Chambres Grid */
+        .chambres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .chambre-card {
+            background: white;
+            border-radius: 15px;
             overflow: hidden;
-            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
         }
-        
-        table {
+
+        .chambre-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .chambre-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .chambre-info {
+            padding: 1.5rem;
+        }
+
+        .chambre-info h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        .chambre-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn-envoyer {
+            background: #1e3c72;
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-envoyer:hover {
+            background: #2a5298;
+        }
+
+        /* Admin Panel - Full Screen Dashboard */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f0f2f5;
+            z-index: 2000;
+        }
+
+        .admin-panel.show {
+            display: flex;
+        }
+
+        /* Admin Header */
+        .admin-header {
+            background: linear-gradient(135deg, #3d5a80 0%, #2c4058 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-header h1 {
+            color: white;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-deconnexion {
+            background: #e63946;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-deconnexion:hover {
+            background: #d62828;
+        }
+
+        /* Admin Layout */
+        .admin-layout {
+            display: flex;
+            height: calc(100vh - 70px);
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            padding: 2rem 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .sidebar-menu svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Main Content */
+        .admin-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background: #f0f2f5;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Dashboard Stats */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            color: #10b981;
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            color: #f59e0b;
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            color: #8b5cf6;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-header h2 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .btn-add {
+            background: #10b981;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #059669;
+        }
+
+        .data-table {
             width: 100%;
             border-collapse: collapse;
         }
-        
-        thead {
-            background-color: var(--primary);
-            color: white;
+
+        .data-table thead {
+            background: #f8fafc;
         }
-        
-        th, td {
-            padding: 15px;
+
+        .data-table th {
+            padding: 1rem;
             text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-        
-        th {
             font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
         }
-        
-        tbody tr:hover {
-            background-color: #f9f9f9;
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
         }
-        
-        .action-buttons {
-            display: flex;
-            gap: 10px;
+
+        .data-table tr:hover {
+            background: #f8fafc;
         }
-        
-        /* Styles des boutons */
-        .btn {
-            padding: 8px 15px;
+
+        .btn-action {
+            padding: 0.4rem 0.8rem;
+            margin: 0 0.25rem;
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.3s;
         }
-        
-        .btn i {
-            margin-right: 5px;
-        }
-        
-        .btn-modify {
-            background-color: var(--warning);
+
+        .btn-edit {
+            background: #3b82f6;
             color: white;
         }
-        
+
+        .btn-edit:hover {
+            background: #2563eb;
+        }
+
         .btn-delete {
-            background-color: var(--danger);
+            background: #ef4444;
             color: white;
         }
-        
-        .btn-add {
-            background-color: var(--success);
-            color: white;
-            margin-bottom: 20px;
+
+        .btn-delete:hover {
+            background: #dc2626;
         }
-        
-        .btn-modify:hover, .btn-delete:hover, .btn-add:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-        
-        /* Styles des formulaires */
-        .form-container {
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            padding: 30px;
-            margin-bottom: 30px;
-        }
-        
-        .form-title {
-            font-size: 22px;
-            color: var(--secondary);
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
             font-weight: 500;
-            color: var(--dark);
         }
-        
-        .form-control {
+
+        .status-disponible {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-occupee {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-confirmee {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 15px;
-            transition: border 0.3s ease;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
         }
-        
-        .form-control:focus {
-            border-color: var(--primary);
-            outline: none;
+
+        .modal.show {
+            display: flex;
         }
-        
-        .btn-submit {
-            background-color: var(--primary);
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .btn-close:hover {
+            color: #333;
+        }
+
+        /* Service Modal Styles */
+        .service-modal-header {
+            padding: 2.5rem;
             color: white;
-            padding: 12px 25px;
-            font-size: 16px;
+            position: relative;
         }
-        
-        /* ==================================== */
-        /* NOUVEAUX STYLES POUR LA PAGE DE CONNEXION AVEC L'IMAGE INTÉGRÉE */
-        /* ==================================== */
+
+        .service-modal-header.restaurant-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .service-modal-header.spa-header {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .service-modal-header.piscine-header {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .service-modal-header.transport-header {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .service-modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-modal-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-modal-body {
+            padding: 2rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .service-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.05em;
+        }
+
+        .service-detail-section {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .service-detail-title {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-detail-content {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .service-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-list li {
+            padding: 0.5rem 0;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Login Form */
         .login-container {
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background-image: url('https://t3.ftcdn.net/jpg/04/62/81/24/360_F_462812441_tXsE117pftVEp8TEyaxT8GQVLJkpExRo.jpg'); /* VOTRE LIEN D'IMAGE */
-            background-size: cover; /* L'image couvrira toute la zone */
-            background-position: center center; /* Centrer l'image */
-            background-repeat: no-repeat;
-            position: relative;
-            overflow: hidden; /* Cache tout ce qui dépasse, important pour l'animation */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
 
-        /* Overlay sombre pour la lisibilité du formulaire sur l'image de fond */
-        .login-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.6); /* Overlay plus sombre pour les images détaillées */
-            z-index: 1;
+        .login-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 400px;
         }
 
-        /* Animation subtile de l'image de fond pour un effet dynamique */
-        .login-container::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: inherit; /* Utilise la même image que le parent */
-            background-size: 110%; /* L'image est légèrement plus grande */
-            background-position: center center;
-            animation: backgroundPan 30s linear infinite alternate; /* Animation de mouvement */
-            z-index: 0; /* Assurez-vous qu'il est derrière l'overlay et le formulaire */
-        }
-
-        @keyframes backgroundPan {
-            0% {
-                transform: scale(1) translateX(0) translateY(0);
-                opacity: 1;
-            }
-            25% {
-                transform: scale(1.05) translateX(5%) translateY(2%);
-                opacity: 0.95;
-            }
-            50% {
-                transform: scale(1.1) translateX(0%) translateY(-5%);
-                opacity: 1;
-            }
-            75% {
-                transform: scale(1.05) translateX(-5%) translateY(3%);
-                opacity: 0.95;
-            }
-            100% {
-                transform: scale(1) translateX(0) translateY(0);
-                opacity: 1;
-            }
-        }
-        
-        /* Style du formulaire de connexion lui-même (au-dessus de l'image et de l'overlay) */
-        .login-form {
-            background-color: rgba(255, 255, 255, 0.95); /* Fond du formulaire légèrement transparent */
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        .login-box h2 {
             text-align: center;
-            width: 100%;
-            max-width: 400px;
-            position: relative; /* Très important pour le z-index */
-            z-index: 10; /* Pour qu'il soit au-dessus de tout le reste */
-        }
-        
-        .login-logo h1 {
-            font-size: 32px;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        
-        .login-logo p {
-            font-size: 16px;
-            color: var(--gray);
-            margin-bottom: 30px;
-        }
-        
-        .remember-forgot {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
-        
-        .remember-me {
-            display: flex;
-            align-items: center;
-        }
-        
-        .remember-me input {
-            margin-right: 8px;
-        }
-        
-        .forgot-password, .signup-link a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        
-        .forgot-password:hover, .signup-link a:hover {
-            text-decoration: underline;
-        }
-        
-        .login-btn {
-            width: 100%;
-            margin-top: 20px;
-        }
-        
-        .signup-link {
-            margin-top: 25px;
-            font-size: 14px;
-            color: var(--dark);
+            color: #2c3e50;
+            margin-bottom: 2rem;
         }
 
-        /* ==================================== */
-        /* Media Queries pour le Responsive Design */
-        /* ==================================== */
-        @media (max-width: 992px) {
-            .container {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                width: 100%;
-                position: static;
-            }
-            
-            .user-profile {
-                position: static;
-                margin-top: 30px;
-            }
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
         }
-        
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
+            .hero h1 {
+                font-size: 2rem;
             }
             
-            .search-bar {
-                width: 100%;
-                margin-top: 15px;
+            .booking-form {
+                grid-template-columns: 1fr;
             }
             
-            .table-container {
-                overflow-x: auto;
+            .nav-links {
+                display: none;
+            }
+
+            .admin-sidebar {
+                width: 200px;
+            }
+
+            .dashboard-stats {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Page de connexion (visible au démarrage) -->
-   <div id="loginPage" class="login-container">
-        <div class="login-form">
-            <div class="login-logo">
-                <h1>MyBookspace</h1>
-                <p>Gérez votre bibliothèque en quelques secondes</p>
-            </div>
-            <div class="form-group">
-                <label for="username">Login</label>
-                <input type="text" id="username" class="form-control" placeholder="admin" value="admin">
-            </div>
-            <div class="form-group">
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" class="form-control" placeholder="admin" value="admin">
-            </div>
-            <div class="remember-forgot">
-                <div class="remember-me">
-                    <input type="checkbox" id="remember">
-                    <label for="remember">Se souvenir</label>
-                </div>
-                <a href="#" class="forgot-password">Mot de passe oublié ?</a>
-            </div>
-            <button class="btn btn-submit login-btn" onclick="login()">Connexion</button>
-            <div class="signup-link">
-                Vous n'avez pas de compte ? <a href="#" onclick="showSignup()">S'inscrire</a>
-            </div>
-        </div>
-    </div>
-    <!-- Application principale (cachée au début, affichée après connexion) -->
-    <div id="app" class="container" style="display: none;">
-        <!-- Sidebar -->
-        <div class="sidebar">
+    <!-- Header -->
+    <header>
+        <nav>
             <div class="logo">
-                <i class="fas fa-book"></i>
-                <h1>MyBookspace</h1>
+                🏨 Hôtel Premium
             </div>
             <ul class="nav-links">
-                <li><a href="#" class="active" onclick="showSection('books')"><i class="fas fa-list"></i> Liste des livres</a></li>
-                <li><a href="#" onclick="showSection('addBook')"><i class="fas fa-plus-circle"></i> Ajouter un livre</a></li>
-                <li><a href="#" onclick="showSection('modifyBook')"><i class="fas fa-edit"></i> Modifier un livre</a></li>
-                <li><a href="#" onclick="showSection('statistics')"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
-                <li><a href="#" class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#chambres">Chambres</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="user-profile">
-                <div class="user-avatar">IF</div>
-                <div class="user-info">
-                    <h3>Imane Fadoul</h3>
-                    <p>Full Stack Web Developer</p>
+            <button class="btn-connexion" onclick="showLogin()">Connexion</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <h1>Bienvenue à l'Hôtel Premium</h1>
+        <p>Découvrez le luxe et le confort dans notre établissement 5 étoiles. Réservez votre séjour dès maintenant.</p>
+        
+        <form class="booking-form" onsubmit="rechercherChambres(event)">
+            <div class="form-group">
+                <label>Date d'arrivée</label>
+                <input type="date" id="dateArrivee" required>
+            </div>
+            <div class="form-group">
+                <label>Date de départ</label>
+                <input type="date" id="dateDepart" required>
+            </div>
+            <div class="form-group">
+                <label>Type de chambre</label>
+                <select id="typeChambre">
+                    <option value="Simple">Chambre Simple</option>
+                    <option value="Double">Chambre Double</option>
+                    <option value="Suite">Suite Luxe</option>
+                    <option value="Présidentielle">Suite Présidentielle</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nombre de personnes</label>
+                <select id="nbPersonnes">
+                    <option value="1">1 personne</option>
+                    <option value="2">2 personnes</option>
+                    <option value="3">3 personnes</option>
+                    <option value="4">4 personnes</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-rechercher">Rechercher</button>
+        </form>
+    </section>
+
+    <!-- Chambres Section -->
+    <section id="chambres">
+        <h2>Nos Chambres</h2>
+        <div class="chambres-grid">
+            <div class="chambre-card">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400" alt="Chambre Simple">
+                <div class="chambre-info">
+                    <h3>Chambre Simple</h3>
+                    <p>Une chambre confortable avec lit simple, TV, WiFi et mini-bar.</p>
+                    <p class="price">500 DH / nuit</p>
+                </div>
+            </div>
+            <div class="chambre-card">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=400" alt="Chambre Double">
+                <div class="chambre-info">
+                    <h3>Chambre Double</h3>
+                    <p>Chambre spacieuse avec lit double king-size et balcon privé.</p>
+                    <p class="price">800 DH / nuit</p>
+                </div>
+            </div>
+            <div class="chambre-card">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400" alt="Suite Luxe">
+                <div class="chambre-info">
+                    <h3>Suite Luxe</h3>
+                    <p>Suite luxueuse avec salon séparé, jacuzzi et vue panoramique.</p>
+                    <p class="price">1500 DH / nuit</p>
+                </div>
+            </div>
+            <div class="chambre-card">
+                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400" alt="Suite Présidentielle">
+                <div class="chambre-info">
+                    <h3>Suite Présidentielle</h3>
+                    <p>La suite la plus luxueuse avec 2 chambres, spa privé et majordome.</p>
+                    <p class="price">3000 DH / nuit</p>
                 </div>
             </div>
         </div>
+    </section>
 
-        <!-- Contenu principal -->
-        <div class="main-content">
-            <!-- Section Liste des livres -->
-            <div id="books" class="section">
-                <div class="header">
-                    <h2>Liste des livres</h2>
-                    <div class="search-bar">
-                        <i class="fas fa-search"></i>
-                        <input type="text" placeholder="Rechercher un livre...">
+    <!-- Services Section -->
+    <section id="services">
+        <h2>Nos Services</h2>
+        <div class="services-grid">
+            <div class="service-card" onclick="openServiceModal('restaurant')" style="cursor: pointer;">
+                <div class="service-icon">🍽️</div>
+                <h3>Restaurant Gastronomique</h3>
+                <p>Cuisine internationale et locale préparée par nos chefs étoilés</p>
+            </div>
+            <div class="service-card" onclick="openServiceModal('spa')" style="cursor: pointer;">
+                <div class="service-icon">💆</div>
+                <h3>Spa & Wellness</h3>
+                <p>Spa complet avec hammam, sauna et massages relaxants</p>
+            </div>
+            <div class="service-card" onclick="openServiceModal('piscine')" style="cursor: pointer;">
+                <div class="service-icon">🏊</div>
+                <h3>Piscine & Fitness</h3>
+                <p>Piscine chauffée et salle de sport équipée 24h/24</p>
+            </div>
+            <div class="service-card" onclick="openServiceModal('transport')" style="cursor: pointer;">
+                <div class="service-icon">🚗</div>
+                <h3>Service de Transport</h3>
+                <p>Navette aéroport et voitures de luxe disponibles</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contactez-Nous</h2>
+        <form class="contact-form" onsubmit="envoyerMessage(event)">
+            <input type="text" placeholder="Nom complet" required>
+            <input type="email" placeholder="Email" required>
+            <input type="tel" placeholder="Téléphone" required>
+            <textarea placeholder="Votre message" required></textarea>
+            <button type="submit" class="btn-envoyer">Envoyer</button>
+        </form>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="login-container" style="background: none; min-height: auto;">
+                <div class="login-box" style="width: 100%;">
+                    <div class="modal-header">
+                        <h3>🔐 Connexion Administrateur</h3>
+                        <button class="btn-close" onclick="closeLogin()">×</button>
                     </div>
-                </div>
-                
-                <button class="btn btn-add" onclick="showSection('addBook')">
-                    <i class="fas fa-plus"></i> Ajouter un livre
-                </button>
-                
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Titre</th>
-                                <th>Auteur</th>
-                                <th>Année</th>
-                                <th>Genre</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="booksTable">
-                            <!-- Les livres seront ajoutés dynamiquement ici par JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Section Ajouter un livre -->
-            <div id="addBook" class="section" style="display: none;">
-                <div class="header">
-                    <h2>Ajouter un livre</h2>
-                </div>
-                
-                <div class="form-container">
-                    <h3 class="form-title">Entrez les informations du livre</h3>
-                    <form id="addBookForm">
+                    <form onsubmit="loginAdmin(event)">
                         <div class="form-group">
-                            <label for="addTitle">Titre</label>
-                            <input type="text" id="addTitle" class="form-control" required>
+                            <label>Nom d'utilisateur</label>
+                            <input type="text" id="username" required>
                         </div>
                         <div class="form-group">
-                            <label for="addAuthor">Auteur</label>
-                            <input type="text" id="addAuthor" class="form-control" required>
+                            <label>Mot de passe</label>
+                            <input type="password" id="password" required>
                         </div>
-                        <div class="form-group">
-                            <label for="addYear">Année</label>
-                            <input type="number" id="addYear" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="addGenre">Genre</label>
-                            <input type="text" id="addGenre" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-submit">
-                            <i class="fas fa-plus"></i> Ajouter le livre
-                        </button>
+                        <button type="submit" class="btn-envoyer">Se connecter</button>
                     </form>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Section Modifier un livre -->
-            <div id="modifyBook" class="section" style="display: none;">
-                <div class="header">
-                    <h2>Modifier un livre</h2>
-                </div>
-                
-                <div class="form-container">
-                    <h3 class="form-title">Entrez les nouvelles informations</h3>
-                    <form id="modifyBookForm">
-                        <div class="form-group">
-                            <label for="modifyId">ID du livre</label>
-                            <input type="text" id="modifyId" class="form-control" readonly>
-                        </div>
-                        <div class="form-group">
-                            <label for="modifyTitle">Titre</label>
-                            <input type="text" id="modifyTitle" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="modifyAuthor">Auteur</label>
-                            <input type="text" id="modifyAuthor" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="modifyYear">Année</label>
-                            <input type="number" id="modifyYear" class="form-control" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="modifyGenre">Genre</label>
-                            <input type="text" id="modifyGenre" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-submit">
-                            <i class="fas fa-save"></i> Enregistrer les modifications
-                        </button>
-                    </form>
-                </div>
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div style="width: 100%;">
+            <!-- Admin Header -->
+            <div class="admin-header">
+                <h1>👤 Panel Administrateur</h1>
+                <button class="btn-deconnexion" onclick="logout()">Déconnexion</button>
             </div>
 
-            <!-- Section Statistiques -->
-            <div id="statistics" class="section" style="display: none;">
-                <div class="header">
-                    <h2>Statistiques de la bibliothèque</h2>
+            <!-- Admin Layout -->
+            <div class="admin-layout">
+                <!-- Sidebar -->
+                <div class="admin-sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" onclick="showSection('dashboard')">📊 Tableau de bord</a></li>
+                        <li><a href="#" onclick="showSection('chambres-manage')">🛏️ Gestion des chambres</a></li>
+                        <li><a href="#" onclick="showSection('reservations')">📅 Réservations</a></li>
+                        <li><a href="#" onclick="showSection('clients')">👥 Clients</a></li>
+                        <li><a href="#" onclick="showSection('rapports')">📈 Rapports</a></li>
+                        <li><a href="#" onclick="showSection('parametres')">⚙️ Paramètres</a></li>
+                    </ul>
                 </div>
-                
-                <div class="form-container">
-                    <h3 class="form-title">Aperçu des données</h3>
-                    <p>Voici un aperçu rapide des statistiques de votre bibliothèque.</p>
-                    <div style="margin-top: 20px;">
-                        <p>Total de livres : <span id="totalBooksCount">0</span></p>
-                        <p>Genres uniques : <span id="uniqueGenresCount">0</span></p>
+
+                <!-- Main Content -->
+                <div class="admin-content">
+                    <!-- Dashboard Section -->
+                    <div id="dashboard" class="content-section active">
+                        <h2 style="margin-bottom: 2rem; color: #2c3e50;">Tableau de bord</h2>
+                        
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">🛏️</div>
+                                <div class="stat-number" id="totalChambres">42</div>
+                                <div class="stat-label">Chambres</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">✅</div>
+                                <div class="stat-number" id="reservationsActives">28</div>
+                                <div class="stat-label">Réservations actives</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-number" id="totalClients">156</div>
+                                <div class="stat-label">Clients</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">💰</div>
+                                <div class="stat-number" id="revenuMois">12,540 DH</div>
+                                <div class="stat-label">Revenus ce mois</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chambres Management -->
+                    <div id="chambres-manage" class="content-section">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Gestion des chambres</h2>
+                                <button class="btn-add" onclick="showAddChambre()">➕ Ajouter chambre</button>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Numéro</th>
+                                        <th>Type</th>
+                                        <th>Prix/Nuit</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="chambresTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Reservations -->
+                    <div id="reservations" class="content-section">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Réservations</h2>
+                                <button class="btn-add" onclick="showAddReservation()">➕ Nouvelle réservation</button>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Client</th>
+                                        <th>Chambre</th>
+                                        <th>Arrivée</th>
+                                        <th>Départ</th>
+                                        <th>Prix</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reservationsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Clients -->
+                    <div id="clients" class="content-section">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Clients</h2>
+                                <button class="btn-add" onclick="showAddClient()">➕ Nouveau client</button>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nom</th>
+                                        <th>Email</th>
+                                        <th>Téléphone</th>
+                                        <th>Réservations</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Rapports -->
+                    <div id="rapports" class="content-section">
+                        <h2 style="margin-bottom: 2rem; color: #2c3e50;">Rapports et Statistiques</h2>
+                        <div class="table-container">
+                            <h3 style="margin-bottom: 1rem;">📊 Statistiques mensuelles</h3>
+                            <p>Fonctionnalité en développement...</p>
+                        </div>
+                    </div>
+
+                    <!-- Parametres -->
+                    <div id="parametres" class="content-section">
+                        <h2 style="margin-bottom: 2rem; color: #2c3e50;">Paramètres</h2>
+                        <div class="table-container">
+                            <h3 style="margin-bottom: 1rem;">⚙️ Configuration du système</h3>
+                            <p>Fonctionnalité en développement...</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Modal for Add/Edit -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Ajouter</h3>
+                <button class="btn-close" onclick="closeEditModal()">×</button>
+            </div>
+            <form id="editForm" onsubmit="saveData(event)">
+                <div id="formFields"></div>
+                <button type="submit" class="btn-envoyer" style="margin-top: 1rem;">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Modals -->
+    <!-- Restaurant Modal -->
+    <div id="service-modal-restaurant" class="modal">
+        <div class="modal-content">
+            <div class="service-modal-header restaurant-header">
+                <button class="btn-close" onclick="closeServiceModal('restaurant')">×</button>
+                <div class="service-modal-icon">🍽️</div>
+                <h2 class="service-modal-title">Restaurant Gastronomique</h2>
+                <p>Cuisine internationale et locale préparée par nos chefs étoilés</p>
+            </div>
+            <div class="service-modal-body">
+                <p class="service-description">
+                    Découvrez une expérience culinaire exceptionnelle dans notre restaurant gastronomique. 
+                    Nos chefs primés préparent des plats raffinés alliant traditions locales et saveurs internationales.
+                </p>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🕐 Horaires</h4>
+                    <p class="service-detail-content">
+                        <strong>Petit-déjeuner:</strong> 7h00 - 10h30<br>
+                        <strong>Déjeuner:</strong> 12h00 - 15h00<br>
+                        <strong>Dîner:</strong> 19h00 - 23h00
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">⭐ Nos Spécialités</h4>
+                    <ul class="service-list">
+                        <li>Tajine royal aux fruits secs</li>
+                        <li>Pastilla aux fruits de mer</li>
+                        <li>Couscous traditionnel du vendredi</li>
+                        <li>Cuisine française contemporaine</li>
+                        <li>Sélection de vins internationaux</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">💰 Tarifs</h4>
+                    <p class="service-detail-content">
+                        Menu à partir de <strong>350 MAD</strong><br>
+                        Capacité: 120 personnes<br>
+                        Réservation recommandée
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">📞 Contact</h4>
+                    <p class="service-detail-content">
+                        Tél: +212 5XX-XXXXXX<br>
+                        Email: restaurant@hotelpremium.ma
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spa Modal -->
+    <div id="service-modal-spa" class="modal">
+        <div class="modal-content">
+            <div class="service-modal-header spa-header">
+                <button class="btn-close" onclick="closeServiceModal('spa')">×</button>
+                <div class="service-modal-icon">💆</div>
+                <h2 class="service-modal-title">Spa & Wellness</h2>
+                <p>Spa complet avec hammam, sauna et massages relaxants</p>
+            </div>
+            <div class="service-modal-body">
+                <p class="service-description">
+                    Plongez dans un havre de paix et de détente. Notre spa de luxe offre une gamme 
+                    complète de soins et traitements pour votre bien-être absolu.
+                </p>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🕐 Horaires</h4>
+                    <p class="service-detail-content">
+                        Ouvert tous les jours de <strong>9h00 à 21h00</strong><br>
+                        Sur rendez-vous uniquement
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">💆 Nos Services</h4>
+                    <ul class="service-list">
+                        <li>Hammam traditionnel marocain</li>
+                        <li>Sauna finlandais</li>
+                        <li>Massage aux pierres chaudes</li>
+                        <li>Gommage au savon noir et ghassoul</li>
+                        <li>Soins du visage personnalisés</li>
+                        <li>Aromathérapie</li>
+                        <li>Manucure et pédicure</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🏢 Installations</h4>
+                    <p class="service-detail-content">
+                        8 salles de soin privées<br>
+                        Jacuzzi<br>
+                        Espace relaxation
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">💰 Tarifs</h4>
+                    <p class="service-detail-content">
+                        À partir de <strong>250 MAD</strong><br>
+                        Forfaits disponibles
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">📞 Réservation</h4>
+                    <p class="service-detail-content">
+                        Tél: +212 5XX-XXXXXX<br>
+                        Email: spa@hotelpremium.ma
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Piscine Modal -->
+    <div id="service-modal-piscine" class="modal">
+        <div class="modal-content">
+            <div class="service-modal-header piscine-header">
+                <button class="btn-close" onclick="closeServiceModal('piscine')">×</button>
+                <div class="service-modal-icon">🏊</div>
+                <h2 class="service-modal-title">Piscine & Fitness</h2>
+                <p>Piscine chauffée et salle de sport équipée 24h/24</p>
+            </div>
+            <div class="service-modal-body">
+                <p class="service-description">
+                    Maintenez votre routine fitness ou détendez-vous au bord de notre piscine chauffée. 
+                    Installations modernes disponibles à tout moment pour votre confort.
+                </p>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🕐 Horaires</h4>
+                    <p class="service-detail-content">
+                        <strong>Piscine:</strong> 6h00 - 22h00<br>
+                        <strong>Salle de fitness:</strong> 24h/24
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🏊 Équipements Piscine</h4>
+                    <ul class="service-list">
+                        <li>Piscine olympique chauffée (25m)</li>
+                        <li>Piscine pour enfants</li>
+                        <li>Transats et parasols</li>
+                        <li>Bar de piscine</li>
+                        <li>Vestiaires avec casiers</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">💪 Salle de Fitness</h4>
+                    <ul class="service-list">
+                        <li>Équipements cardio dernière génération</li>
+                        <li>Zone de musculation complète</li>
+                        <li>Espace stretching</li>
+                        <li>Sauna et hammam</li>
+                        <li>Coach personnel disponible</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🧘 Cours Collectifs</h4>
+                    <p class="service-detail-content">
+                        <strong>Aquagym:</strong> Lundi, Mercredi, Vendredi à 10h00<br>
+                        <strong>Yoga:</strong> Mardi et Jeudi à 18h00<br>
+                        <strong>Pilates:</strong> Samedi à 11h00
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">💰 Accès</h4>
+                    <p class="service-detail-content">
+                        <strong>Gratuit</strong> pour les résidents de l'hôtel<br>
+                        Invités externes: 150 MAD/jour
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transport Modal -->
+    <div id="service-modal-transport" class="modal">
+        <div class="modal-content">
+            <div class="service-modal-header transport-header">
+                <button class="btn-close" onclick="closeServiceModal('transport')">×</button>
+                <div class="service-modal-icon">🚗</div>
+                <h2 class="service-modal-title">Service de Transport</h2>
+                <p>Navette aéroport et voitures de luxe disponibles</p>
+            </div>
+            <div class="service-modal-body">
+                <p class="service-description">
+                    Voyagez confortablement avec notre service de transport premium. Transferts aéroport 
+                    et location de véhicules avec chauffeur professionnel.
+                </p>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🕐 Disponibilité</h4>
+                    <p class="service-detail-content">
+                        Service <strong>24h/24, 7j/7</strong><br>
+                        Réservation minimum 2h à l'avance
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🚖 Nos Services</h4>
+                    <ul class="service-list">
+                        <li>Navette aéroport Mohammed V (aller-retour)</li>
+                        <li>Transfert gare et port</li>
+                        <li>Location avec chauffeur à l'heure</li>
+                        <li>Excursions personnalisées</li>
+                        <li>Tours de ville guidés</li>
+                        <li>Transferts événements</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">🚘 Flotte de Véhicules</h4>
+                    <ul class="service-list">
+                        <li>Mercedes Classe S</li>
+                        <li>BMW Série 7</li>
+                        <li>Mini-vans de luxe (jusqu'à 8 personnes)</li>
+                        <li>Véhicules tout confort climatisés</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">💰 Tarifs</h4>
+                    <p class="service-detail-content">
+                        <strong>Aéroport Mohammed V:</strong> 400 MAD (aller simple)<br>
+                        <strong>Transfert en ville:</strong> à partir de 150 MAD<br>
+                        <strong>Location à la journée:</strong> 1200 MAD<br>
+                        <strong>Excursions:</strong> sur devis
+                    </p>
+                </div>
+
+                <div class="service-detail-section">
+                    <h4 class="service-detail-title">📞 Réservation</h4>
+                    <p class="service-detail-content">
+                        Tél: +212 6XX-XXXXXX<br>
+                        WhatsApp: +212 6XX-XXXXXX<br>
+                        Email: transport@hotelpremium.ma
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Hôtel Premium. Tous droits réservés.</p>
+        <p>📍 Casablanca, Maroc | 📞 +212 5XX-XXXXXX | ✉️ contact@hotelpremium.ma</p>
+    </footer>
+
     <script>
-        // Données initiales des livres
-        let books = [
-            { id: 1, title: "Le Petit Prince", author: "Antoine de Saint-Exupéry", year: 1943, genre: "Conte philosophique" },
-            { id: 2, title: "1984", author: "George Orwell", year: 1949, genre: "Science-fiction" },
-            { id: 3, title: "Le Seigneur des Anneaux", author: "J.R.R. Tolkien", year: 1954, genre: "Fantasy" },
-            { id: 4, title: "Harry Potter à l'école des sorciers", author: "J.K. Rowling", year: 1997, genre: "Fantasy" },
-            { id: 5, title: "Le Comte de Monte-Cristo", author: "Alexandre Dumas", year: 1844, genre: "Aventure" }
+        // Admin credentials
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = 'admin123';
+
+        // Data storage
+        let chambres = [
+            {numero: 101, type: 'Simple', prix: 500, statut: 'Disponible'},
+            {numero: 102, type: 'Simple', prix: 500, statut: 'Occupée'},
+            {numero: 201, type: 'Double', prix: 800, statut: 'Disponible'},
+            {numero: 202, type: 'Double', prix: 800, statut: 'Occupée'},
+            {numero: 301, type: 'Suite', prix: 1500, statut: 'Disponible'},
+            {numero: 302, type: 'Suite', prix: 1500, statut: 'Occupée'}
         ];
 
-        // Fonction pour afficher la section demandée et mettre à jour les liens de navigation
-        function showSection(sectionName) {
-            // Cacher toutes les sections de l'application
-            document.querySelectorAll('.section').forEach(section => {
-                section.style.display = 'none';
-            });
-            
-            // Supprimer la classe 'active' de tous les liens de navigation
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.classList.remove('active');
-            });
+        let reservations = [
+            {id: 1, clientNom: 'Mohamed Alami', chambre: '201', dateArrivee: '2024-11-01', dateDepart: '2024-11-05', prix: 3200},
+            {id: 2, clientNom: 'Fatima Zahra', chambre: '301', dateArrivee: '2024-11-10', dateDepart: '2024-11-15', prix: 7500},
+            {id: 3, clientNom: 'Ahmed Benani', chambre: '102', dateArrivee: '2024-11-03', dateDepart: '2024-11-06', prix: 1500}
+        ];
 
-            // Afficher la section demandée
-            const targetSection = document.getElementById(sectionName);
-            if (targetSection) {
-                targetSection.style.display = 'block';
-            }
-            
-            // Ajouter la classe 'active' au lien de navigation correspondant
-            const activeLink = document.querySelector(`.nav-links a[onclick*="${sectionName}"]`);
-            if (activeLink) {
-                activeLink.classList.add('active');
-            }
-            
-            // Mettre à jour la table des livres si c'est la section 'books'
-            if (sectionName === 'books') {
-                updateBooksTable();
-            } 
-            // Mettre à jour les statistiques si c'est la section 'statistics'
-            else if (sectionName === 'statistics') {
-                updateStatistics();
-            }
+        let clients = [
+            {id: 1, nom: 'Mohamed Alami', email: 'malami@email.com', tel: '+212 6XX-XXXXXX', reservations: 3},
+            {id: 2, nom: 'Fatima Zahra', email: 'fzahra@email.com', tel: '+212 6XX-YYYYYY', reservations: 2},
+            {id: 3, nom: 'Ahmed Benani', email: 'abenani@email.com', tel: '+212 6XX-ZZZZZZ', reservations: 1}
+        ];
+
+        let currentEditType = null;
+        let currentEditIndex = null;
+
+        // Show login
+        function showLogin() {
+            document.getElementById('loginModal').classList.add('show');
         }
 
-        // Fonction pour mettre à jour le tableau des livres
-        function updateBooksTable() {
-            const tableBody = document.getElementById('booksTable');
-            tableBody.innerHTML = ''; // Vider le tableau avant de le remplir
-            
-            books.forEach(book => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${book.id}</td>
-                    <td>${book.title}</td>
-                    <td>${book.author}</td>
-                    <td>${book.year}</td>
-                    <td>${book.genre}</td>
-                    <td class="action-buttons">
-                        <button class="btn btn-modify" onclick="prepareModify(${book.id})">
-                            <i class="fas fa-edit"></i> Modifier
-                        </button>
-                        <button class="btn btn-delete" onclick="deleteBook(${book.id})">
-                            <i class="fas fa-trash"></i> Supprimer
-                        </button>
-                    </td>
-                `;
-                tableBody.appendChild(row);
-            });
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('show');
         }
 
-        // Fonction pour mettre à jour les statistiques
-        function updateStatistics() {
-            document.getElementById('totalBooksCount').textContent = books.length;
-            
-            const uniqueGenres = new Set(books.map(book => book.genre));
-            document.getElementById('uniqueGenresCount').textContent = uniqueGenres.size;
-        }
-
-        // Fonction pour pré-remplir le formulaire de modification avec les données du livre sélectionné
-        function prepareModify(bookId) {
-            const book = books.find(b => b.id === bookId);
-            if (book) {
-                document.getElementById('modifyId').value = book.id;
-                document.getElementById('modifyTitle').value = book.title;
-                document.getElementById('modifyAuthor').value = book.author;
-                document.getElementById('modifyYear').value = book.year;
-                document.getElementById('modifyGenre').value = book.genre;
-                
-                showSection('modifyBook'); // Afficher la section de modification
-            }
-        }
-
-        // Fonction pour supprimer un livre
-        function deleteBook(bookId) {
-            if (confirm("Êtes-vous sûr de vouloir supprimer ce livre ?")) {
-                books = books.filter(book => book.id !== bookId); // Filtrer le livre à supprimer
-                updateBooksTable(); // Mettre à jour le tableau
-                alert("Livre supprimé avec succès !");
-            }
-        }
-
-        // Fonction de connexion
-        function login() {
+        // Login admin
+        function loginAdmin(e) {
+            e.preventDefault();
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
-            
-            // Vérification simple des identifiants (pour la démo)
-            if (username === 'admin' && password === 'admin') {
-                document.getElementById('loginPage').style.display = 'none'; // Cacher la page de connexion
-                document.getElementById('app').style.display = 'flex'; // Afficher l'application principale
-                updateBooksTable(); // Mettre à jour la table des livres dès la connexion
-                // Activer le premier lien de navigation par défaut ('Liste des livres')
-                document.querySelector('.nav-links a[onclick*="books"]').classList.add('active');
+
+            if (username === ADMIN_USER && password === ADMIN_PASS) {
+                closeLogin();
+                document.getElementById('adminPanel').classList.add('show');
+                document.body.style.overflow = 'hidden';
+                updateDashboard();
+                renderAllTables();
             } else {
-                alert('Identifiants incorrects. Veuillez utiliser "admin" pour le login et le mot de passe.');
+                alert('❌ Identifiants incorrects!');
             }
         }
 
-        // Fonction de déconnexion
+        // Logout
         function logout() {
-            if (confirm("Voulez-vous vraiment vous déconnecter ?")) {
-                document.getElementById('app').style.display = 'none'; // Cacher l'application
-                document.getElementById('loginPage').style.display = 'flex'; // Afficher la page de connexion
-                
-                // Réinitialiser les champs de connexion (optionnel)
-                document.getElementById('username').value = 'admin'; 
-                document.getElementById('password').value = 'admin'; 
-                document.getElementById('remember').checked = false; 
-                
-                // Désactiver tous les liens de la sidebar
-                document.querySelectorAll('.nav-links a').forEach(link => {
-                    link.classList.remove('active');
-                });
-                alert("Vous avez été déconnecté.");
+            document.getElementById('adminPanel').classList.remove('show');
+            document.body.style.overflow = 'auto';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Show section
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Update dashboard stats
+        function updateDashboard() {
+            document.getElementById('totalChambres').textContent = chambres.length;
+            document.getElementById('reservationsActives').textContent = reservations.length;
+            document.getElementById('totalClients').textContent = clients.length;
+            
+            const revenu = reservations.reduce((sum, res) => sum + res.prix, 0);
+            document.getElementById('revenuMois').textContent = revenu.toLocaleString() + ' DH';
+        }
+
+        // Render all tables
+        function renderAllTables() {
+            renderChambresTable();
+            renderReservationsTable();
+            renderClientsTable();
+        }
+
+        // Render chambres table
+        function renderChambresTable() {
+            const tbody = document.getElementById('chambresTable');
+            tbody.innerHTML = chambres.map((ch, index) => `
+                <tr>
+                    <td>${ch.numero}</td>
+                    <td>${ch.type}</td>
+                    <td>${ch.prix} DH</td>
+                    <td><span class="status-badge status-${ch.statut.toLowerCase().replace('é', 'e')}">${ch.statut}</span></td>
+                    <td>
+                        <button class="btn-action btn-edit" onclick="editChambre(${index})">✏️ Modifier</button>
+                        <button class="btn-action btn-delete" onclick="deleteChambre(${index})">🗑️ Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render reservations table
+        function renderReservationsTable() {
+            const tbody = document.getElementById('reservationsTable');
+            tbody.innerHTML = reservations.map((res, index) => `
+                <tr>
+                    <td>#${res.id}</td>
+                    <td>${res.clientNom}</td>
+                    <td>Ch. ${res.chambre}</td>
+                    <td>${res.dateArrivee}</td>
+                    <td>${res.dateDepart}</td>
+                    <td>${res.prix} DH</td>
+                    <td>
+                        <button class="btn-action btn-edit" onclick="editReservation(${index})">✏️ Modifier</button>
+                        <button class="btn-action btn-delete" onclick="deleteReservation(${index})">🗑️ Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render clients table
+        function renderClientsTable() {
+            const tbody = document.getElementById('clientsTable');
+            tbody.innerHTML = clients.map((cl, index) => `
+                <tr>
+                    <td>#${cl.id}</td>
+                    <td>${cl.nom}</td>
+                    <td>${cl.email}</td>
+                    <td>${cl.tel}</td>
+                    <td>${cl.reservations}</td>
+                    <td>
+                        <button class="btn-action btn-edit" onclick="editClient(${index})">✏️ Modifier</button>
+                        <button class="btn-action btn-delete" onclick="deleteClient(${index})">🗑️ Supprimer</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Add Chambre
+        function showAddChambre() {
+            currentEditType = 'chambre';
+            currentEditIndex = null;
+            document.getElementById('modalTitle').textContent = 'Ajouter une chambre';
+            document.getElementById('formFields').innerHTML = `
+                <div class="form-group">
+                    <label>Numéro</label>
+                    <input type="number" id="numero" required>
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="type" required>
+                        <option value="Simple">Simple</option>
+                        <option value="Double">Double</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Présidentielle">Présidentielle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Prix/Nuit (DH)</label>
+                    <input type="number" id="prix" required>
+                </div>
+                <div class="form-group">
+                    <label>Statut</label>
+                    <select id="statut" required>
+                        <option value="Disponible">Disponible</option>
+                        <option value="Occupée">Occupée</option>
+                    </select>
+                </div>
+            `;
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // Edit Chambre
+        function editChambre(index) {
+            currentEditType = 'chambre';
+            currentEditIndex = index;
+            const ch = chambres[index];
+            document.getElementById('modalTitle').textContent = 'Modifier la chambre';
+            document.getElementById('formFields').innerHTML = `
+                <div class="form-group">
+                    <label>Numéro</label>
+                    <input type="number" id="numero" value="${ch.numero}" required>
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="type" required>
+                        <option value="Simple" ${ch.type === 'Simple' ? 'selected' : ''}>Simple</option>
+                        <option value="Double" ${ch.type === 'Double' ? 'selected' : ''}>Double</option>
+                        <option value="Suite" ${ch.type === 'Suite' ? 'selected' : ''}>Suite</option>
+                        <option value="Présidentielle" ${ch.type === 'Présidentielle' ? 'selected' : ''}>Présidentielle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Prix/Nuit (DH)</label>
+                    <input type="number" id="prix" value="${ch.prix}" required>
+                </div>
+                <div class="form-group">
+                    <label>Statut</label>
+                    <select id="statut" required>
+                        <option value="Disponible" ${ch.statut === 'Disponible' ? 'selected' : ''}>Disponible</option>
+                        <option value="Occupée" ${ch.statut === 'Occupée' ? 'selected' : ''}>Occupée</option>
+                    </select>
+                </div>
+            `;
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // Delete Chambre
+        function deleteChambre(index) {
+            if (confirm('Voulez-vous vraiment supprimer cette chambre?')) {
+                chambres.splice(index, 1);
+                renderChambresTable();
+                updateDashboard();
+                alert('✅ Chambre supprimée avec succès!');
             }
         }
 
-        // Fonction pour afficher l'inscription (placeholder pour la démo)
-        function showSignup() {
-            alert("Fonctionnalité d'inscription non implémentée dans cette démo.");
+        // Add Reservation
+        function showAddReservation() {
+            currentEditType = 'reservation';
+            currentEditIndex = null;
+            document.getElementById('modalTitle').textContent = 'Nouvelle réservation';
+            document.getElementById('formFields').innerHTML = `
+                <div class="form-group">
+                    <label>Nom du client</label>
+                    <input type="text" id="clientNom" required>
+                </div>
+                <div class="form-group">
+                    <label>Numéro de chambre</label>
+                    <input type="text" id="chambre" required>
+                </div>
+                <div class="form-group">
+                    <label>Date d'arrivée</label>
+                    <input type="date" id="dateArrivee" required>
+                </div>
+                <div class="form-group">
+                    <label>Date de départ</label>
+                    <input type="date" id="dateDepart" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix total (DH)</label>
+                    <input type="number" id="prix" required>
+                </div>
+            `;
+            document.getElementById('editModal').classList.add('show');
         }
 
-        // Événement de soumission du formulaire d'ajout de livre
-        document.getElementById('addBookForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Empêcher le rechargement de la page
-            
-            const newBook = {
-                // Génère un ID unique (le plus grand ID existant + 1)
-                id: books.length > 0 ? Math.max(...books.map(b => b.id)) + 1 : 1,
-                title: document.getElementById('addTitle').value,
-                author: document.getElementById('addAuthor').value,
-                year: parseInt(document.getElementById('addYear').value), // Convertir en nombre
-                genre: document.getElementById('addGenre').value
-            };
-            
-            books.push(newBook); // Ajouter le nouveau livre au tableau
-            updateBooksTable(); // Mettre à jour le tableau affiché
-            
-            document.getElementById('addBookForm').reset(); // Réinitialiser le formulaire
-            
-            showSection('books'); // Revenir à la liste des livres
-            
-            alert("Livre ajouté avec succès !");
-        });
+        // Edit Reservation
+        function editReservation(index) {
+            currentEditType = 'reservation';
+            currentEditIndex = index;
+            const res = reservations[index];
+            document.getElementById('modalTitle').textContent = 'Modifier la réservation';
+            document.getElementById('formFields').innerHTML = `
+                <div class="form-group">
+                    <label>Nom du client</label>
+                    <input type="text" id="clientNom" value="${res.clientNom}" required>
+                </div>
+                <div class="form-group">
+                    <label>Numéro de chambre</label>
+                    <input type="text" id="chambre" value="${res.chambre}" required>
+                </div>
+                <div class="form-group">
+                    <label>Date d'arrivée</label>
+                    <input type="date" id="dateArrivee" value="${res.dateArrivee}" required>
+                </div>
+                <div class="form-group">
+                    <label>Date de départ</label>
+                    <input type="date" id="dateDepart" value="${res.dateDepart}" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix total (DH)</label>
+                    <input type="number" id="prix" value="${res.prix}" required>
+                </div>
+            `;
+            document.getElementById('editModal').classList.add('show');
+        }
 
-        // Événement de soumission du formulaire de modification de livre
-        document.getElementById('modifyBookForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Empêcher le rechargement de la page
+        // Delete Reservation
+        function deleteReservation(index) {
+            if (confirm('Voulez-vous vraiment supprimer cette réservation?')) {
+                reservations.splice(index, 1);
+                renderReservationsTable();
+                updateDashboard();
+                alert('✅ Réservation supprimée avec succès!');
+            }
+        }
+
+        // Add Client
+        function showAddClient() {
+            currentEditType = 'client';
+            currentEditIndex = null;
+            document.getElementById('modalTitle').textContent = 'Nouveau client';
+            document.getElementById('formFields').innerHTML = `
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="nom" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" id="tel" required>
+                </div>
+            `;
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // Edit Client
+        function editClient(index) {
+            currentEditType = 'client';
+            currentEditIndex = index;
+            const cl = clients[index];
+            document.getElementById('modalTitle').textContent = 'Modifier le client';
+            document.getElementById('formFields').innerHTML = `
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="nom" value="${cl.nom}" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" value="${cl.email}" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" id="tel" value="${cl.tel}" required>
+                </div>
+            `;
+            document.getElementById('editModal').classList.add('show');
+        }
+
+        // Delete Client
+        function deleteClient(index) {
+            if (confirm('Voulez-vous vraiment supprimer ce client?')) {
+                clients.splice(index, 1);
+                renderClientsTable();
+                updateDashboard();
+                alert('✅ Client supprimé avec succès!');
+            }
+        }
+
+        // Save data
+        function saveData(e) {
+            e.preventDefault();
             
-            const bookId = parseInt(document.getElementById('modifyId').value);
-            const bookIndex = books.findIndex(b => b.id === bookId); // Trouver l'index du livre
-            
-            if (bookIndex !== -1) {
-                // Mettre à jour les informations du livre existant
-                books[bookIndex] = {
-                    id: bookId,
-                    title: document.getElementById('modifyTitle').value,
-                    author: document.getElementById('modifyAuthor').value,
-                    year: parseInt(document.getElementById('modifyYear').value),
-                    genre: document.getElementById('modifyGenre').value
+            if (currentEditType === 'chambre') {
+                const data = {
+                    numero: parseInt(document.getElementById('numero').value),
+                    type: document.getElementById('type').value,
+                    prix: parseInt(document.getElementById('prix').value),
+                    statut: document.getElementById('statut').value
                 };
                 
-                updateBooksTable(); // Mettre à jour le tableau affiché
+                if (currentEditIndex !== null) {
+                    chambres[currentEditIndex] = data;
+                    alert('✅ Chambre modifiée avec succès!');
+                } else {
+                    chambres.push(data);
+                    alert('✅ Chambre ajoutée avec succès!');
+                }
+                renderChambresTable();
+            }
+            else if (currentEditType === 'reservation') {
+                const data = {
+                    id: currentEditIndex !== null ? reservations[currentEditIndex].id : reservations.length + 1,
+                    clientNom: document.getElementById('clientNom').value,
+                    chambre: document.getElementById('chambre').value,
+                    dateArrivee: document.getElementById('dateArrivee').value,
+                    dateDepart: document.getElementById('dateDepart').value,
+                    prix: parseInt(document.getElementById('prix').value)
+                };
                 
-                showSection('books'); // Revenir à la liste des livres
+                if (currentEditIndex !== null) {
+                    reservations[currentEditIndex] = data;
+                    alert('✅ Réservation modifiée avec succès!');
+                } else {
+                    reservations.push(data);
+                    alert('✅ Réservation ajoutée avec succès!');
+                }
+                renderReservationsTable();
+            }
+            else if (currentEditType === 'client') {
+                const data = {
+                    id: currentEditIndex !== null ? clients[currentEditIndex].id : clients.length + 1,
+                    nom: document.getElementById('nom').value,
+                    email: document.getElementById('email').value,
+                    tel: document.getElementById('tel').value,
+                    reservations: currentEditIndex !== null ? clients[currentEditIndex].reservations : 0
+                };
                 
-                alert("Livre modifié avec succès !");
+                if (currentEditIndex !== null) {
+                    clients[currentEditIndex] = data;
+                    alert('✅ Client modifié avec succès!');
+                } else {
+                    clients.push(data);
+                    alert('✅ Client ajouté avec succès!');
+                }
+                renderClientsTable();
+            }
+            
+            updateDashboard();
+            closeEditModal();
+        }
+
+        // Close modal
+        function closeEditModal() {
+            document.getElementById('editModal').classList.remove('show');
+            document.getElementById('editForm').reset();
+        }
+
+        // Public functions
+        function rechercherChambres(e) {
+            e.preventDefault();
+            const dateArrivee = document.getElementById('dateArrivee').value;
+            const dateDepart = document.getElementById('dateDepart').value;
+            const typeChambre = document.getElementById('typeChambre').value;
+            const nbPersonnes = document.getElementById('nbPersonnes').value;
+
+            alert(`🔍 Recherche de chambres:\n\n📅 Du ${dateArrivee} au ${dateDepart}\n🛏️ Type: ${typeChambre}\n👥 ${nbPersonnes} personne(s)\n\n✅ Chambres disponibles! Scroll pour voir nos offres.`);
+            document.getElementById('chambres').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function envoyerMessage(e) {
+            e.preventDefault();
+            alert('✅ Message envoyé avec succès! Nous vous contacterons bientôt.');
+            e.target.reset();
+        }
+
+        // Service Modal Functions
+        function openServiceModal(serviceId) {
+            document.getElementById('service-modal-' + serviceId).classList.add('show');
+        }
+
+        function closeServiceModal(serviceId) {
+            document.getElementById('service-modal-' + serviceId).classList.remove('show');
+        }
+
+        // Close service modal on outside click
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
             }
         });
 
-        // Initialisation : au chargement de la page, la page de connexion est visible.
-        // Aucune action supplémentaire n'est nécessaire ici car `loginPage` est déjà visible par défaut
-        // et `app` est `display: none`.
-        document.addEventListener('DOMContentLoaded', function() {
-            // S'assurer que la fonction showSection('books') est appelée une fois que l'utilisateur est connecté
-            // et que la section de login est masquée. Ceci est géré dans la fonction login().
-            // Pour le chargement initial, rien ne se passe car l'utilisateur n'est pas encore connecté.
-        });
+        // Set min date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('dateArrivee').min = today;
+        document.getElementById('dateDepart').min = today;
     </script>
 </body>
 </html>
