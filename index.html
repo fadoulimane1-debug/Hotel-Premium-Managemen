@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBookspace - Gestionnaire de Bibliothèque</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS pour les couleurs */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --danger: #e63946;
+            --warning: #fca311;
+        }
+        
+        /* Styles généraux pour le corps et les éléments de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Styles de la Sidebar (Barre latérale de navigation) */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            position: relative; /* Pour positionner le profil utilisateur */
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo i {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .nav-links li {
+            margin-bottom: 15px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Style spécifique pour le bouton de déconnexion */
+        .nav-links a.logout-btn {
+            background-color: var(--danger); /* Couleur rouge pour la déconnexion */
+            margin-top: 30px; /* Espace au-dessus */
+        }
+        .nav-links a.logout-btn:hover {
+            background-color: rgba(230, 57, 70, 0.8); /* Opacité pour le survol */
+        }
+        
+        .nav-links i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .user-profile {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            align-items: center;
+            width: calc(100% - 40px); /* Prend la largeur de la sidebar moins le padding */
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .user-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        /* Contenu principal de l'application */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h2 {
+            font-size: 28px;
+            color: var(--secondary);
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            width: 300px;
+        }
+        
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 8px;
+            width: 100%;
+            font-size: 14px;
+        }
+        
+        .search-bar i {
+            color: var(--gray);
+        }
+        
+        /* Styles des tableaux */
+        .table-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            font-weight: 600;
+        }
+        
+        tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Styles des boutons */
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .btn-modify {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-add {
+            background-color: var(--success);
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .btn-modify:hover, .btn-delete:hover, .btn-add:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Styles des formulaires */
+        .form-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .form-title {
+            font-size: 22px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            font-size: 16px;
+        }
+        
+        /* ==================================== */
+        /* NOUVEAUX STYLES POUR LA PAGE DE CONNEXION AVEC L'IMAGE INTÉGRÉE */
+        /* ==================================== */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url('https://t3.ftcdn.net/jpg/04/62/81/24/360_F_462812441_tXsE117pftVEp8TEyaxT8GQVLJkpExRo.jpg'); /* VOTRE LIEN D'IMAGE */
+            background-size: cover; /* L'image couvrira toute la zone */
+            background-position: center center; /* Centrer l'image */
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden; /* Cache tout ce qui dépasse, important pour l'animation */
+        }
+
+        /* Overlay sombre pour la lisibilité du formulaire sur l'image de fond */
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6); /* Overlay plus sombre pour les images détaillées */
+            z-index: 1;
+        }
+
+        /* Animation subtile de l'image de fond pour un effet dynamique */
+        .login-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: inherit; /* Utilise la même image que le parent */
+            background-size: 110%; /* L'image est légèrement plus grande */
+            background-position: center center;
+            animation: backgroundPan 30s linear infinite alternate; /* Animation de mouvement */
+            z-index: 0; /* Assurez-vous qu'il est derrière l'overlay et le formulaire */
+        }
+
+        @keyframes backgroundPan {
+            0% {
+                transform: scale(1) translateX(0) translateY(0);
+                opacity: 1;
+            }
+            25% {
+                transform: scale(1.05) translateX(5%) translateY(2%);
+                opacity: 0.95;
+            }
+            50% {
+                transform: scale(1.1) translateX(0%) translateY(-5%);
+                opacity: 1;
+            }
+            75% {
+                transform: scale(1.05) translateX(-5%) translateY(3%);
+                opacity: 0.95;
+            }
+            100% {
+                transform: scale(1) translateX(0) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Style du formulaire de connexion lui-même (au-dessus de l'image et de l'overlay) */
+        .login-form {
+            background-color: rgba(255, 255, 255, 0.95); /* Fond du formulaire légèrement transparent */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            position: relative; /* Très important pour le z-index */
+            z-index: 10; /* Pour qu'il soit au-dessus de tout le reste */
+        }
+        
+        .login-logo h1 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .login-logo p {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember-me input {
+            margin-right: 8px;
+        }
+        
+        .forgot-password, .signup-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .forgot-password:hover, .signup-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .signup-link {
+            margin-top: 25px;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        /* ==================================== */
+        /* Media Queries pour le Responsive Design */
+        /* ==================================== */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            
+            .user-profile {
+                position: static;
+                margin-top: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-bar {
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page de connexion (visible au démarrage) -->
+   <div id="loginPage" class="login-container">
+        <div class="login-form">
+            <div class="login-logo">
+                <h1>MyBookspace</h1>
+                <p>Gérez votre bibliothèque en quelques secondes</p>
+            </div>
+            <div class="form-group">
+                <label for="username">Login</label>
+                <input type="text" id="username" class="form-control" placeholder="admin" value="admin">
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" class="form-control" placeholder="admin" value="admin">
+            </div>
+            <div class="remember-forgot">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Se souvenir</label>
+                </div>
+                <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+            </div>
+            <button class="btn btn-submit login-btn" onclick="login()">Connexion</button>
+            <div class="signup-link">
+                Vous n'avez pas de compte ? <a href="#" onclick="showSignup()">S'inscrire</a>
+            </div>
+        </div>
+    </div>
+    <!-- Application principale (cachée au début, affichée après connexion) -->
+    <div id="app" class="container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <h1>MyBookspace</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" onclick="showSection('books')"><i class="fas fa-list"></i> Liste des livres</a></li>
+                <li><a href="#" onclick="showSection('addBook')"><i class="fas fa-plus-circle"></i> Ajouter un livre</a></li>
+                <li><a href="#" onclick="showSection('modifyBook')"><i class="fas fa-edit"></i> Modifier un livre</a></li>
+                <li><a href="#" onclick="showSection('statistics')"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
+                <li><a href="#" class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+            </ul>
+            <div class="user-profile">
+                <div class="user-avatar">IF</div>
+                <div class="user-info">
+                    <h3>Imane Fadoul</h3>
+                    <p>Full Stack Web Developer</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="main-content">
+            <!-- Section Liste des livres -->
+            <div id="books" class="section">
+                <div class="header">
+                    <h2>Liste des livres</h2>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Rechercher un livre...">
+                    </div>
+                </div>
+                
+                <button class="btn btn-add" onclick="showSection('addBook')">
+                    <i class="fas fa-plus"></i> Ajouter un livre
+                </button>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Titre</th>
+                                <th>Auteur</th>
+                                <th>Année</th>
+                                <th>Genre</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTable">
+                            <!-- Les livres seront ajoutés dynamiquement ici par JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Ajouter un livre -->
+            <div id="addBook" class="section" style="display: none;">
+                <div class="header">
+                    <h2>Ajouter un livre</h2>
+                </div>
+                
+                <div class="form-container">
+                    <h3 class="form-title">Entrez les informations du livre</h3>
+                    <form id="addBookForm">
+                        <div class="form-group">
+                            <label for="addTitle">Titre</label>
+                            <input type="text" id="addTitle" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addAuthor">Auteur</label>
+                            <input type="text" id="addAuthor" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addYear">Année</label>
+                            <input type="number" id="addYear" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addGenre">Genre</label>
+                            <input type="text" id="addGenre" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-plus"></i> Ajouter le livre
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Section Modifier un livre -->
+            <div id="modifyBook" class="section" style="display: none;">
+                <div class="header">
+                    <h2>Modifier un livre</h2>
+                </div>
+                
+                <div class="form-container">
+                    <h3 class="form-title">Entrez les nouvelles informations</h3>
+                    <form id="modifyBookForm">
+                        <div class="form-group">
+                            <label for="modifyId">ID du livre</label>
+                            <input type="text" id="modifyId" class="form-control" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="modifyTitle">Titre</label>
+                            <input type="text" id="modifyTitle" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modifyAuthor">Auteur</label>
+                            <input type="text" id="modifyAuthor" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modifyYear">Année</label>
+                            <input type="number" id="modifyYear" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="modifyGenre">Genre</label>
+                            <input type="text" id="modifyGenre" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-save"></i> Enregistrer les modifications
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Section Statistiques -->
+            <div id="statistics" class="section" style="display: none;">
+                <div class="header">
+                    <h2>Statistiques de la bibliothèque</h2>
+                </div>
+                
+                <div class="form-container">
+                    <h3 class="form-title">Aperçu des données</h3>
+                    <p>Voici un aperçu rapide des statistiques de votre bibliothèque.</p>
+                    <div style="margin-top: 20px;">
+                        <p>Total de livres : <span id="totalBooksCount">0</span></p>
+                        <p>Genres uniques : <span id="uniqueGenresCount">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données initiales des livres
+        let books = [
+            { id: 1, title: "Le Petit Prince", author: "Antoine de Saint-Exupéry", year: 1943, genre: "Conte philosophique" },
+            { id: 2, title: "1984", author: "George Orwell", year: 1949, genre: "Science-fiction" },
+            { id: 3, title: "Le Seigneur des Anneaux", author: "J.R.R. Tolkien", year: 1954, genre: "Fantasy" },
+            { id: 4, title: "Harry Potter à l'école des sorciers", author: "J.K. Rowling", year: 1997, genre: "Fantasy" },
+            { id: 5, title: "Le Comte de Monte-Cristo", author: "Alexandre Dumas", year: 1844, genre: "Aventure" }
+        ];
+
+        // Fonction pour afficher la section demandée et mettre à jour les liens de navigation
+        function showSection(sectionName) {
+            // Cacher toutes les sections de l'application
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Supprimer la classe 'active' de tous les liens de navigation
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Afficher la section demandée
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+            
+            // Ajouter la classe 'active' au lien de navigation correspondant
+            const activeLink = document.querySelector(`.nav-links a[onclick*="${sectionName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Mettre à jour la table des livres si c'est la section 'books'
+            if (sectionName === 'books') {
+                updateBooksTable();
+            } 
+            // Mettre à jour les statistiques si c'est la section 'statistics'
+            else if (sectionName === 'statistics') {
+                updateStatistics();
+            }
+        }
+
+        // Fonction pour mettre à jour le tableau des livres
+        function updateBooksTable() {
+            const tableBody = document.getElementById('booksTable');
+            tableBody.innerHTML = ''; // Vider le tableau avant de le remplir
+            
+            books.forEach(book => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${book.id}</td>
+                    <td>${book.title}</td>
+                    <td>${book.author}</td>
+                    <td>${book.year}</td>
+                    <td>${book.genre}</td>
+                    <td class="action-buttons">
+                        <button class="btn btn-modify" onclick="prepareModify(${book.id})">
+                            <i class="fas fa-edit"></i> Modifier
+                        </button>
+                        <button class="btn btn-delete" onclick="deleteBook(${book.id})">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Fonction pour mettre à jour les statistiques
+        function updateStatistics() {
+            document.getElementById('totalBooksCount').textContent = books.length;
+            
+            const uniqueGenres = new Set(books.map(book => book.genre));
+            document.getElementById('uniqueGenresCount').textContent = uniqueGenres.size;
+        }
+
+        // Fonction pour pré-remplir le formulaire de modification avec les données du livre sélectionné
+        function prepareModify(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (book) {
+                document.getElementById('modifyId').value = book.id;
+                document.getElementById('modifyTitle').value = book.title;
+                document.getElementById('modifyAuthor').value = book.author;
+                document.getElementById('modifyYear').value = book.year;
+                document.getElementById('modifyGenre').value = book.genre;
+                
+                showSection('modifyBook'); // Afficher la section de modification
+            }
+        }
+
+        // Fonction pour supprimer un livre
+        function deleteBook(bookId) {
+            if (confirm("Êtes-vous sûr de vouloir supprimer ce livre ?")) {
+                books = books.filter(book => book.id !== bookId); // Filtrer le livre à supprimer
+                updateBooksTable(); // Mettre à jour le tableau
+                alert("Livre supprimé avec succès !");
+            }
+        }
+
+        // Fonction de connexion
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Vérification simple des identifiants (pour la démo)
+            if (username === 'admin' && password === 'admin') {
+                document.getElementById('loginPage').style.display = 'none'; // Cacher la page de connexion
+                document.getElementById('app').style.display = 'flex'; // Afficher l'application principale
+                updateBooksTable(); // Mettre à jour la table des livres dès la connexion
+                // Activer le premier lien de navigation par défaut ('Liste des livres')
+                document.querySelector('.nav-links a[onclick*="books"]').classList.add('active');
+            } else {
+                alert('Identifiants incorrects. Veuillez utiliser "admin" pour le login et le mot de passe.');
+            }
+        }
+
+        // Fonction de déconnexion
+        function logout() {
+            if (confirm("Voulez-vous vraiment vous déconnecter ?")) {
+                document.getElementById('app').style.display = 'none'; // Cacher l'application
+                document.getElementById('loginPage').style.display = 'flex'; // Afficher la page de connexion
+                
+                // Réinitialiser les champs de connexion (optionnel)
+                document.getElementById('username').value = 'admin'; 
+                document.getElementById('password').value = 'admin'; 
+                document.getElementById('remember').checked = false; 
+                
+                // Désactiver tous les liens de la sidebar
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                alert("Vous avez été déconnecté.");
+            }
+        }
+
+        // Fonction pour afficher l'inscription (placeholder pour la démo)
+        function showSignup() {
+            alert("Fonctionnalité d'inscription non implémentée dans cette démo.");
+        }
+
+        // Événement de soumission du formulaire d'ajout de livre
+        document.getElementById('addBookForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêcher le rechargement de la page
+            
+            const newBook = {
+                // Génère un ID unique (le plus grand ID existant + 1)
+                id: books.length > 0 ? Math.max(...books.map(b => b.id)) + 1 : 1,
+                title: document.getElementById('addTitle').value,
+                author: document.getElementById('addAuthor').value,
+                year: parseInt(document.getElementById('addYear').value), // Convertir en nombre
+                genre: document.getElementById('addGenre').value
+            };
+            
+            books.push(newBook); // Ajouter le nouveau livre au tableau
+            updateBooksTable(); // Mettre à jour le tableau affiché
+            
+            document.getElementById('addBookForm').reset(); // Réinitialiser le formulaire
+            
+            showSection('books'); // Revenir à la liste des livres
+            
+            alert("Livre ajouté avec succès !");
+        });
+
+        // Événement de soumission du formulaire de modification de livre
+        document.getElementById('modifyBookForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêcher le rechargement de la page
+            
+            const bookId = parseInt(document.getElementById('modifyId').value);
+            const bookIndex = books.findIndex(b => b.id === bookId); // Trouver l'index du livre
+            
+            if (bookIndex !== -1) {
+                // Mettre à jour les informations du livre existant
+                books[bookIndex] = {
+                    id: bookId,
+                    title: document.getElementById('modifyTitle').value,
+                    author: document.getElementById('modifyAuthor').value,
+                    year: parseInt(document.getElementById('modifyYear').value),
+                    genre: document.getElementById('modifyGenre').value
+                };
+                
+                updateBooksTable(); // Mettre à jour le tableau affiché
+                
+                showSection('books'); // Revenir à la liste des livres
+                
+                alert("Livre modifié avec succès !");
+            }
+        });
+
+        // Initialisation : au chargement de la page, la page de connexion est visible.
+        // Aucune action supplémentaire n'est nécessaire ici car `loginPage` est déjà visible par défaut
+        // et `app` est `display: none`.
+        document.addEventListener('DOMContentLoaded', function() {
+            // S'assurer que la fonction showSection('books') est appelée une fois que l'utilisateur est connecté
+            // et que la section de login est masquée. Ceci est géré dans la fonction login().
+            // Pour le chargement initial, rien ne se passe car l'utilisateur n'est pas encore connecté.
+        });
+    </script>
+</body>
+</html>
